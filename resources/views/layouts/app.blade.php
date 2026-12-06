@@ -55,6 +55,23 @@
                         <a href="{{ route('emergency.broadcast') }}" class="px-3 py-1.5 rounded-lg {{ request()->routeIs('emergency.*') ? 'bg-red-600/10 text-red-400 font-semibold border border-red-500/20' : 'text-slate-300 hover:text-white hover:bg-slate-800' }} transition">
                             🚨 Emergency
                         </a>
+                        <a href="{{ route('screening.index') }}" class="px-3 py-1.5 rounded-lg {{ request()->routeIs('screening.*') ? 'bg-emerald-600/10 text-emerald-400 font-semibold border border-emerald-500/20' : 'text-slate-300 hover:text-white hover:bg-slate-800' }} transition">
+                            🩺 Screening
+                        </a>
+                        <a href="{{ route('allocation.index') }}" class="px-3 py-1.5 rounded-lg {{ request()->routeIs('allocation.*') ? 'bg-indigo-600/10 text-indigo-400 font-semibold border border-indigo-500/20' : 'text-slate-300 hover:text-white hover:bg-slate-800' }} transition">
+                            🩸 Allocation
+                        </a>
+                        <a href="{{ route('camp.index') }}" class="px-3 py-1.5 rounded-lg {{ request()->routeIs('camp.*') ? 'bg-purple-600/10 text-purple-400 font-semibold border border-purple-500/20' : 'text-slate-300 hover:text-white hover:bg-slate-800' }} transition">
+                            🏕️ Camps
+                        </a>
+                        <a href="{{ route('analytics.index') }}" class="px-3 py-1.5 rounded-lg {{ request()->routeIs('analytics') ? 'bg-slate-600/10 text-slate-400 font-semibold border border-slate-500/20' : 'text-slate-300 hover:text-white hover:bg-slate-800' }} transition">
+                            📊 Analytics
+                        </a>
+                        @if (auth()->user() && auth()->user()->role === 'admin')
+                            <a href="{{ route('abuse.index') }}" class="px-3 py-1.5 rounded-lg {{ request()->routeIs('abuse.*') ? 'bg-red-600/10 text-red-400 font-semibold border border-red-500/20' : 'text-slate-300 hover:text-white hover:bg-slate-800' }} transition">
+                            🛡️ Fraud
+                        </a>
+                        @endif
                         <a href="{{ route('profile.edit') }}" class="px-3 py-1.5 rounded-lg {{ request()->routeIs('profile.*') ? 'bg-red-600/10 text-red-400 font-semibold border border-red-500/20' : 'text-slate-300 hover:text-white hover:bg-slate-800' }} transition">
                             Profile
                         </a>

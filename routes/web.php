@@ -7,7 +7,12 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Member1_Rifaat\AlertController;
 use App\Http\Controllers\Member1_Rifaat\EligibilityController;
+use App\Http\Controllers\Member4_Reehay\AbuseController;
+use App\Http\Controllers\Member4_Reehay\AllocationController;
+use App\Http\Controllers\Member4_Reehay\AnalyticsController;
 use App\Http\Controllers\Member4_Reehay\BloodRequestController;
+use App\Http\Controllers\Member4_Reehay\CampController;
+use App\Http\Controllers\Member4_Reehay\ScreeningController;
 use App\Http\Controllers\Member4_Reehay\SOSController;
 use Illuminate\Support\Facades\Route;
 
@@ -62,4 +67,40 @@ Route::middleware('auth')->group(function () {
     Route::post('/emergency/{id}/escalate', [SOSController::class, 'escalate'])->name('emergency.escalate');
     Route::post('/emergency/{id}/deactivate', [SOSController::class, 'deactivate'])->name('emergency.deactivate');
     Route::post('/emergency/create-sos', [SOSController::class, 'createSOS'])->name('emergency.create-sos');
+
+    // ═══════════════════════════════════════════════════════════════
+    // Member 4 (Mashud Hasan) — Blood Allocation, Screening & Safety
+    // ═══════════════════════════════════════════════════════════════
+
+    // Feature R10: Clinical Donor Screening (Sprint 2)
+    Route::get('/screening', [ScreeningController::class, 'index'])->name('screening.index');
+    Route::get('/screening/donor/{donorId}/create', [ScreeningController::class, 'create'])->name('screening.create');
+    Route::post('/screening/donor/{donorId}', [ScreeningController::class, 'store'])->name('screening.store');
+    Route::get('/screening/resets', [ScreeningController::class, 'resets'])->name('screening.resets');
+    Route::post('/screening/{screeningId}/reset', [ScreeningController::class, 'reset'])->name('screening.reset');
+
+    // Feature R11: Blood Unit Allocation (Sprint 3)
+    Route::get('/allocation', [AllocationController::class, 'index'])->name('allocation.index');
+    Route::get('/allocation/request/{requestId}/create', [AllocationController::class, 'create'])->name('allocation.create');
+    Route::post('/allocation/request/{requestId}', [AllocationController::class, 'store'])->name('allocation.store');
+    Route::post('/allocation/{allocationId}/otp', [AllocationController::class, 'otp'])->name('allocation.otp');
+    Route::post('/allocation/{allocationId}/collect', [AllocationController::class, 'collect'])->name('allocation.collect');
+    Route::post('/allocation/{allocationId}/release', [AllocationController::class, 'release'])->name('allocation.release');
+    Route::post('/allocation/auto-release', [AllocationController::class, 'autoRelease'])->name('allocation.auto-release');
+
+    // Feature R14: Spam and Fraud Prevention (Sprint 4)
+    Route::get('/abuse', [AbuseController::class, 'index'])->name('abuse.index');
+    Route::post('/abuse/scan', [AbuseController::class, 'scan'])->name('abuse.scan');
+    Route::post('/abuse/{flagId}/review', [AbuseController::class, 'review'])->name('abuse.review');
+
+    // Feature R16: Performance Analytics (Sprint 4)
+    Route::get('/analytics', [AnalyticsController::class, 'index'])->name('analytics.index');
+
+    // Feature R20: Community Event Sourcing (Sprint 3)
+    Route::get('/camps', [CampController::class, 'index'])->name('camp.index');
+    Route::get('/camps/create', [CampController::class, 'create'])->name('camp.create');
+    Route::post('/camps', [CampController::class, 'store'])->name('camp.store');
+    Route::get('/camps/{eventId}', [CampController::class, 'show'])->name('camp.show');
+    Route::post('/camps/{eventId}/volunteer', [CampController::class, 'volunteer'])->name('camp.volunteer');
+    Route::post('/camps/{eventId}/sync-units', [CampController::class, 'syncUnits'])->name('camp.sync-units');
 });
