@@ -1,0 +1,45 @@
+=====================================================================
+Member 1 (Siam) - config/app.php patch for laravel-dompdf
+=====================================================================
+
+The team's config/app.php does NOT register laravel-dompdf (used by
+Feature R18 audit trail PDF export). You need to add it.
+
+STEP 1: Run composer require (this also adds the package to composer.json):
+
+    composer require barryvdh/laravel-dompdf:^3.0
+
+STEP 2: Open config/app.php. In the 'providers' array, find this section:
+
+    'providers' => ServiceProvider::defaultProviders()->merge([
+        // Package Service Providers
+
+        // Application Service Providers
+        App\Providers\AppServiceProvider::class,
+    ])->toArray(),
+
+Add the dompdf provider line so it becomes:
+
+    'providers' => ServiceProvider::defaultProviders()->merge([
+        // Package Service Providers
+        Barryvdh\DomPDF\ServiceProvider::class,
+
+        // Application Service Providers
+        App\Providers\AppServiceProvider::class,
+    ])->toArray(),
+
+STEP 3: In the same config/app.php, in the 'aliases' array, find:
+
+    'aliases' => Facade::defaultAliases()->merge([
+        // ...
+    ])->toArray(),
+
+Add the PDF alias so it becomes:
+
+    'aliases' => Facade::defaultAliases()->merge([
+        'PDF' => Barryvdh\DomPDF\Facade\Pdf::class,
+    ])->toArray(),
+
+That's it. The AuditLogController's exportPdf() method uses
+Barryvdh\DomPDF\Facade\Pdf (loaded via `use` statement in the controller),
+so the alias is optional but useful for tinker.

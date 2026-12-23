@@ -1,0 +1,37 @@
+/**
+ * bootstrap/app.php patch - register the 'role' middleware alias.
+ *
+ * Open bootstrap/app.php in the team's project. Find the
+ * ->withMiddleware() call. Add the alias() call inside it.
+ *
+ * BEFORE:
+ *
+ *     ->withMiddleware(function (Middleware $middleware) {
+ *         //
+ *     })
+ *
+ * AFTER:
+ *
+ *     ->withMiddleware(function (Middleware $middleware) {
+ *         $middleware->alias([
+ *             'role' => \App\Http\Middleware\RoleMiddleware::class,
+ *         ]);
+ *     })
+ *
+ * Make sure the Middleware import at the top of the file is present:
+ *
+ *     use Illuminate\Foundation\Configuration\Middleware;
+ */
+
+===================================================================
+Alternative: if you don't want to modify bootstrap/app.php, you can
+register the alias inside app/Providers/AppServiceProvider.php's boot()
+method instead:
+
+    public function boot(): void
+    {
+        $this->app['router']->aliasMiddleware('role', \App\Http\Middleware\RoleMiddleware::class);
+    }
+
+Either approach works. The bootstrap/app.php approach is more idiomatic
+for Laravel 11.
