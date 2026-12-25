@@ -45,11 +45,11 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // Member 3: Mashud Hasan (Hospital Staff)
+        // Member 3: Reehay Sabah Samama (Hospital Staff)
         User::updateOrCreate(
-            ['email' => 'mashud@lifepulse.org'],
+            ['email' => 'reehay@lifepulse.org'],
             [
-                'name' => 'Mashud Hasan',
+                'name' => 'Reehay Sabah Samama',
                 'password' => $defaultPassword,
                 'role' => User::ROLE_HOSPITAL,
                 'blood_group' => 'A+',
@@ -60,11 +60,11 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // Member 4: Reehay Sabah Samama (System Admin)
+        // Member 4: Mashud Hasan (System Admin)
         User::updateOrCreate(
-            ['email' => 'reehay@lifepulse.org'],
+            ['email' => 'mashud@lifepulse.org'],
             [
-                'name' => 'Reehay Sabah Samama',
+                'name' => 'Mashud Hasan',
                 'password' => $defaultPassword,
                 'role' => User::ROLE_ADMIN,
                 'blood_group' => 'AB+',

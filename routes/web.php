@@ -7,13 +7,13 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Member1_Rifaat\AlertController;
 use App\Http\Controllers\Member1_Rifaat\EligibilityController;
-use App\Http\Controllers\Member4_Reehay\AbuseController;
-use App\Http\Controllers\Member4_Reehay\AllocationController;
-use App\Http\Controllers\Member4_Reehay\AnalyticsController;
-use App\Http\Controllers\Member4_Reehay\BloodRequestController;
-use App\Http\Controllers\Member4_Reehay\CampController;
-use App\Http\Controllers\Member4_Reehay\ScreeningController;
-use App\Http\Controllers\Member4_Reehay\SOSController;
+use App\Http\Controllers\Member4_Mashud\AbuseController;
+use App\Http\Controllers\Member4_Mashud\AllocationController;
+use App\Http\Controllers\Member4_Mashud\AnalyticsController;
+use App\Http\Controllers\Member4_Mashud\BloodRequestController;
+use App\Http\Controllers\Member4_Mashud\CampController;
+use App\Http\Controllers\Member4_Mashud\ScreeningController;
+use App\Http\Controllers\Member4_Mashud\SOSController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -55,13 +55,13 @@ Route::middleware('auth')->group(function () {
     Route::post('/inventory/alerts/{id}/resolve', [AlertController::class, 'resolve'])->name('inventory.alerts.resolve');
     Route::post('/inventory/alerts/seed', [AlertController::class, 'seedSampleUnits'])->name('inventory.alerts.seed');
 
-    // Feature R4: Blood Request Tracking (Member4_Reehay)
+    // Feature R4: Blood Request Tracking (Member1_Siam)
     Route::get('/blood/requests', [BloodRequestController::class, 'index'])->name('blood.requests');
     Route::post('/blood/requests', [BloodRequestController::class, 'store'])->name('blood.requests.store');
     Route::post('/blood/requests/{id}/fulfill', [BloodRequestController::class, 'fulfill'])->name('blood.requests.fulfill');
     Route::post('/blood/requests/{id}/expire', [BloodRequestController::class, 'expire'])->name('blood.requests.expire');
 
-    // Feature R5: Emergency Escalation (Member4_Reehay)
+    // Feature R5: Emergency Escalation (Member2_Rifaat)
     Route::get('/emergency/broadcast', [SOSController::class, 'index'])->name('emergency.broadcast');
     Route::post('/emergency/{id}/activate', [SOSController::class, 'activate'])->name('emergency.activate');
     Route::post('/emergency/{id}/escalate', [SOSController::class, 'escalate'])->name('emergency.escalate');

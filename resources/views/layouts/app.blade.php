@@ -40,42 +40,22 @@
 
                 @auth
                     <nav class="hidden md:flex items-center gap-1 ml-6 text-sm">
-                        <a href="{{ route('dashboard') }}" class="px-3 py-1.5 rounded-lg {{ request()->routeIs('dashboard') ? 'bg-red-600/10 text-red-400 font-semibold border border-red-500/20' : 'text-slate-300 hover:text-white hover:bg-slate-800' }} transition">
-                            Dashboard
-                        </a>
-                        <a href="{{ route('donor.eligibility') }}" class="px-3 py-1.5 rounded-lg {{ request()->routeIs('donor.eligibility*') ? 'bg-red-600/10 text-red-400 font-semibold border border-red-500/20' : 'text-slate-300 hover:text-white hover:bg-slate-800' }} transition">
-                            Donor Eligibility
-                        </a>
-                        <a href="{{ route('inventory.alerts') }}" class="px-3 py-1.5 rounded-lg {{ request()->routeIs('inventory.alerts*') ? 'bg-red-600/10 text-red-400 font-semibold border border-red-500/20' : 'text-slate-300 hover:text-white hover:bg-slate-800' }} transition">
-                            Stock & Expiry Alerts
-                        </a>
-                        <a href="{{ route('blood.requests') }}" class="px-3 py-1.5 rounded-lg {{ request()->routeIs('blood.requests*') ? 'bg-red-600/10 text-red-400 font-semibold border border-red-500/20' : 'text-slate-300 hover:text-white hover:bg-slate-800' }} transition">
-                            Blood Requests
-                        </a>
-                        <a href="{{ route('emergency.broadcast') }}" class="px-3 py-1.5 rounded-lg {{ request()->routeIs('emergency.*') ? 'bg-red-600/10 text-red-400 font-semibold border border-red-500/20' : 'text-slate-300 hover:text-white hover:bg-slate-800' }} transition">
-                            🚨 Emergency
-                        </a>
-                        <a href="{{ route('screening.index') }}" class="px-3 py-1.5 rounded-lg {{ request()->routeIs('screening.*') ? 'bg-emerald-600/10 text-emerald-400 font-semibold border border-emerald-500/20' : 'text-slate-300 hover:text-white hover:bg-slate-800' }} transition">
-                            🩺 Screening
-                        </a>
-                        <a href="{{ route('allocation.index') }}" class="px-3 py-1.5 rounded-lg {{ request()->routeIs('allocation.*') ? 'bg-indigo-600/10 text-indigo-400 font-semibold border border-indigo-500/20' : 'text-slate-300 hover:text-white hover:bg-slate-800' }} transition">
-                            🩸 Allocation
-                        </a>
-                        <a href="{{ route('camp.index') }}" class="px-3 py-1.5 rounded-lg {{ request()->routeIs('camp.*') ? 'bg-purple-600/10 text-purple-400 font-semibold border border-purple-500/20' : 'text-slate-300 hover:text-white hover:bg-slate-800' }} transition">
-                            🏕️ Camps
-                        </a>
-                        <a href="{{ route('analytics.index') }}" class="px-3 py-1.5 rounded-lg {{ request()->routeIs('analytics') ? 'bg-slate-600/10 text-slate-400 font-semibold border border-slate-500/20' : 'text-slate-300 hover:text-white hover:bg-slate-800' }} transition">
-                            📊 Analytics
-                        </a>
-                        @if (auth()->user() && auth()->user()->role === 'admin')
-                            <a href="{{ route('abuse.index') }}" class="px-3 py-1.5 rounded-lg {{ request()->routeIs('abuse.*') ? 'bg-red-600/10 text-red-400 font-semibold border border-red-500/20' : 'text-slate-300 hover:text-white hover:bg-slate-800' }} transition">
-                            🛡️ Fraud
-                        </a>
-                        @endif
-                        <a href="{{ route('profile.edit') }}" class="px-3 py-1.5 rounded-lg {{ request()->routeIs('profile.*') ? 'bg-red-600/10 text-red-400 font-semibold border border-red-500/20' : 'text-slate-300 hover:text-white hover:bg-slate-800' }} transition">
-                            Profile
-                        </a>
+                        @include('layouts._nav')
                     </nav>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-toggle" type="button"
+                            class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition"
+                            aria-expanded="false"
+                            aria-controls="mobile-menu"
+                            aria-label="Toggle navigation menu">
+                        <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
                 @endauth
             </div>
 
@@ -110,36 +90,54 @@
         </div>
     </header>
 
+    <!-- Mobile Menu Panel -->
+    @auth
+        <div id="mobile-menu" class="md:hidden hidden border-b border-slate-800 bg-slate-900/95 backdrop-blur">
+            <nav class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-col text-sm">
+                @include('layouts._nav')
+            </nav>
+        </div>
+    @endauth
+
     <!-- Global Flash Alerts -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full mt-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full mt-4 space-y-2">
         @if (session('success'))
-            <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-sm flex items-center gap-3 shadow-sm">
+            <div role="alert" aria-live="polite" data-flash="success" class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-sm flex items-center gap-3 shadow-sm">
                 <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                <span>{{ session('success') }}</span>
+                <span class="flex-1">{{ session('success') }}</span>
+                <button type="button" data-dismiss class="text-emerald-400/70 hover:text-emerald-200 transition" aria-label="Dismiss">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
             </div>
         @endif
 
         @if (session('error'))
-            <div class="p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-sm flex items-center gap-3 shadow-sm">
+            <div role="alert" aria-live="assertive" data-flash="error" class="p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-sm flex items-center gap-3 shadow-sm">
                 <svg class="w-5 h-5 text-red-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                <span>{{ session('error') }}</span>
+                <span class="flex-1">{{ session('error') }}</span>
+                <button type="button" data-dismiss class="text-red-400/70 hover:text-red-200 transition" aria-label="Dismiss">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
             </div>
         @endif
 
         @if (session('info'))
-            <div class="p-4 rounded-xl bg-blue-500/10 border border-blue-500/30 text-blue-300 text-sm flex items-center gap-3 shadow-sm">
+            <div role="status" aria-live="polite" data-flash="info" class="p-4 rounded-xl bg-blue-500/10 border border-blue-500/30 text-blue-300 text-sm flex items-center gap-3 shadow-sm">
                 <svg class="w-5 h-5 text-blue-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                <span>{{ session('info') }}</span>
+                <span class="flex-1">{{ session('info') }}</span>
+                <button type="button" data-dismiss class="text-blue-400/70 hover:text-blue-200 transition" aria-label="Dismiss">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
             </div>
         @endif
 
         @if ($errors->any())
-            <div class="p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-sm shadow-sm space-y-1">
+            <div role="alert" aria-live="assertive" data-flash="error" class="p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-sm shadow-sm space-y-1">
                 <div class="font-bold flex items-center gap-2">
                     <svg class="w-4 h-4 text-red-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
                     <span>Please correct the following errors:</span>
                 </div>
-                <ul class="list-disc list-inside text-xs text-red-200/90 pl-2 space-y-0.5">
+                <ul class="list-disc list-inside text-xs text-red-200/90 pl-2 space-y-1">
                     @foreach ($errors->all() as $error)
                         <li>{{ $error }}</li>
                     @endforeach
@@ -161,5 +159,60 @@
             <p class="text-slate-600">Dedicated to eliminating blood shortages and connecting donors directly with clinical facilities.</p>
         </div>
     </footer>
+
+    <script>
+        (function () {
+            // Auto-dismissing flash alerts (success/info only; errors stay persistent)
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            document.querySelectorAll('[data-flash="success"], [data-flash="info"]').forEach(function (el) {
+                const dismiss = function () {
+                    if (reduceMotion) { el.remove(); return; }
+                    el.style.transition = 'opacity .3s ease, transform .3s ease';
+                    el.style.opacity = '0';
+                    el.style.transform = 'translateY(-6px)';
+                    setTimeout(function () { el.remove(); }, 300);
+                };
+                el.querySelector('[data-dismiss]')?.addEventListener('click', dismiss);
+                setTimeout(dismiss, 5000);
+            });
+            document.querySelectorAll('[data-flash="error"]').forEach(function (el) {
+                el.querySelector('[data-dismiss]')?.addEventListener('click', function () { el.remove(); });
+            });
+
+            const toggle = document.getElementById('mobile-menu-toggle');
+            const menu = document.getElementById('mobile-menu');
+            if (!toggle || !menu) return;
+
+            const openIcon = document.getElementById('icon-open');
+            const closeIcon = document.getElementById('icon-close');
+
+            function setOpen(open) {
+                menu.classList.toggle('hidden', !open);
+                toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+                toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+                openIcon.classList.toggle('hidden', open);
+                closeIcon.classList.toggle('hidden', !open);
+            }
+
+            toggle.addEventListener('click', function () {
+                setOpen(menu.classList.contains('hidden'));
+            });
+
+            // Close when a link inside the menu is chosen
+            menu.addEventListener('click', function (event) {
+                if (event.target.closest('a')) setOpen(false);
+            });
+
+            // Close when resizing back to desktop width
+            window.addEventListener('resize', function () {
+                if (window.innerWidth >= 768) setOpen(false);
+            });
+
+            // Close on Escape
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') setOpen(false);
+            });
+        })();
+    </script>
 </body>
 </html>

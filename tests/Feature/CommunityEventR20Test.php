@@ -3,8 +3,8 @@
 namespace Tests\Feature;
 
 use App\Models\Member1_Rifaat\BloodInventory;
-use App\Models\Member4_Reehay\CommunityEvent;
-use App\Models\Member4_Reehay\EventVolunteer;
+use App\Models\Member4_Mashud\CommunityEvent;
+use App\Models\Member4_Mashud\EventVolunteer;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;

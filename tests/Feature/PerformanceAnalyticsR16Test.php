@@ -3,7 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Member1_Rifaat\BloodInventory;
-use App\Models\Member4_Reehay\BloodRequest as ReehayBloodRequest;
+use App\Models\Member4_Mashud\BloodRequest as MashudBloodRequest;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -37,7 +37,7 @@ class PerformanceAnalyticsR16Test extends TestCase
         $user = User::factory()->create(['role' => 'hospital']);
 
         // Create some requests
-        ReehayBloodRequest::create([
+        MashudBloodRequest::create([
             'user_id' => User::factory()->create()->id,
             'patient_name' => 'Patient 1',
             'blood_group' => 'O+',
@@ -48,7 +48,7 @@ class PerformanceAnalyticsR16Test extends TestCase
             'city' => 'Dhaka',
             'urgency' => 'normal',
             'deadline_at' => Carbon::now()->addDays(3),
-            'status' => ReehayBloodRequest::STATUS_OPEN,
+            'status' => MashudBloodRequest::STATUS_OPEN,
             'created_at' => Carbon::now()->subDays(5),
         ]);
 
@@ -73,7 +73,7 @@ class PerformanceAnalyticsR16Test extends TestCase
     {
         $user = User::factory()->create(['role' => 'hospital']);
 
-        ReehayBloodRequest::create([
+        MashudBloodRequest::create([
             'user_id' => User::factory()->create()->id,
             'patient_name' => 'Emergency Patient',
             'blood_group' => 'O-',
@@ -84,7 +84,7 @@ class PerformanceAnalyticsR16Test extends TestCase
             'city' => 'Dhaka',
             'urgency' => 'critical',
             'deadline_at' => Carbon::now()->addDays(1),
-            'status' => ReehayBloodRequest::STATUS_OPEN,
+            'status' => MashudBloodRequest::STATUS_OPEN,
             'is_emergency' => true,
             'created_at' => Carbon::today(),
         ]);
@@ -99,7 +99,7 @@ class PerformanceAnalyticsR16Test extends TestCase
     {
         $user = User::factory()->create(['role' => 'hospital']);
 
-        ReehayBloodRequest::create([
+        MashudBloodRequest::create([
             'user_id' => User::factory()->create()->id,
             'patient_name' => 'Patient',
             'blood_group' => 'A+',
@@ -110,7 +110,7 @@ class PerformanceAnalyticsR16Test extends TestCase
             'city' => 'Chittagong',
             'urgency' => 'normal',
             'deadline_at' => Carbon::now()->addDays(3),
-            'status' => ReehayBloodRequest::STATUS_OPEN,
+            'status' => MashudBloodRequest::STATUS_OPEN,
             'created_at' => Carbon::now()->subDays(2),
         ]);
 

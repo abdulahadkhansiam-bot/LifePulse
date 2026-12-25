@@ -2,7 +2,7 @@
 
 namespace App\Console\Commands;
 
-use App\Models\Member4_Reehay\BloodRequest;
+use App\Models\Member4_Mashud\BloodRequest;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
 

@@ -2,7 +2,7 @@
 
 namespace Tests\Feature;
 
-use App\Models\Member4_Reehay\BloodRequest;
+use App\Models\Member4_Mashud\BloodRequest;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;

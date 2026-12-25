@@ -3,8 +3,8 @@
 namespace Tests\Feature;
 
 use App\Models\Member1_Rifaat\BloodInventory;
-use App\Models\Member4_Reehay\BloodRequest as ReehayBloodRequest;
-use App\Models\Member4_Reehay\BloodUnitAllocation;
+use App\Models\Member4_Mashud\BloodRequest as MashudBloodRequest;
+use App\Models\Member4_Mashud\BloodUnitAllocation;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -36,7 +36,7 @@ class BloodUnitAllocationR11Test extends TestCase
     public function test_hospital_staff_can_reserve_a_unit(): void
     {
         $user = User::factory()->create(['role' => 'hospital']);
-        $request = ReehayBloodRequest::create([
+        $request = MashudBloodRequest::create([
             'user_id' => User::factory()->create()->id,
             'patient_name' => 'Test Patient',
             'blood_group' => 'O+',
@@ -47,7 +47,7 @@ class BloodUnitAllocationR11Test extends TestCase
             'city' => 'Dhaka',
             'urgency' => 'normal',
             'deadline_at' => Carbon::now()->addDays(3),
-            'status' => ReehayBloodRequest::STATUS_OPEN,
+            'status' => MashudBloodRequest::STATUS_OPEN,
         ]);
 
         BloodInventory::create([
@@ -82,7 +82,7 @@ class BloodUnitAllocationR11Test extends TestCase
     public function test_unit_cannot_be_double_reserved(): void
     {
         $user = User::factory()->create(['role' => 'hospital']);
-        $request = ReehayBloodRequest::create([
+        $request = MashudBloodRequest::create([
             'user_id' => User::factory()->create()->id,
             'patient_name' => 'Test Patient',
             'blood_group' => 'O+',
@@ -93,7 +93,7 @@ class BloodUnitAllocationR11Test extends TestCase
             'city' => 'Dhaka',
             'urgency' => 'normal',
             'deadline_at' => Carbon::now()->addDays(3),
-            'status' => ReehayBloodRequest::STATUS_OPEN,
+            'status' => MashudBloodRequest::STATUS_OPEN,
         ]);
 
         $inventory = BloodInventory::create([
@@ -128,7 +128,7 @@ class BloodUnitAllocationR11Test extends TestCase
     public function test_otp_generation_and_collection(): void
     {
         $user = User::factory()->create(['role' => 'hospital']);
-        $request = ReehayBloodRequest::create([
+        $request = MashudBloodRequest::create([
             'user_id' => User::factory()->create()->id,
             'patient_name' => 'Test Patient',
             'blood_group' => 'O+',
@@ -139,7 +139,7 @@ class BloodUnitAllocationR11Test extends TestCase
             'city' => 'Dhaka',
             'urgency' => 'normal',
             'deadline_at' => Carbon::now()->addDays(3),
-            'status' => ReehayBloodRequest::STATUS_OPEN,
+            'status' => MashudBloodRequest::STATUS_OPEN,
         ]);
 
         $allocation = BloodUnitAllocation::create([

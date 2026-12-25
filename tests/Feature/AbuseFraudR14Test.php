@@ -2,8 +2,8 @@
 
 namespace Tests\Feature;
 
-use App\Models\Member4_Reehay\AbuseFlag;
-use App\Models\Member4_Reehay\BloodRequest as ReehayBloodRequest;
+use App\Models\Member4_Mashud\AbuseFlag;
+use App\Models\Member4_Mashud\BloodRequest as MashudBloodRequest;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -41,7 +41,7 @@ class AbuseFraudR14Test extends TestCase
 
         // Create 3 similar requests within the window
         for ($i = 0; $i < 3; $i++) {
-            ReehayBloodRequest::create([
+            MashudBloodRequest::create([
                 'user_id' => $requester->id,
                 'patient_name' => 'Patient ' . $i,
                 'blood_group' => 'O+',
@@ -52,7 +52,7 @@ class AbuseFraudR14Test extends TestCase
                 'city' => 'Dhaka',
                 'urgency' => 'normal',
                 'deadline_at' => Carbon::now()->addDays(3),
-                'status' => ReehayBloodRequest::STATUS_OPEN,
+                'status' => MashudBloodRequest::STATUS_OPEN,
                 'created_at' => $window->copy()->addHours($i),
             ]);
         }
@@ -73,7 +73,7 @@ class AbuseFraudR14Test extends TestCase
 
         // Create 8 requests today (threshold is 5)
         for ($i = 0; $i < 8; $i++) {
-            ReehayBloodRequest::create([
+            MashudBloodRequest::create([
                 'user_id' => $requester->id,
                 'patient_name' => 'Patient ' . $i,
                 'blood_group' => 'A+',
@@ -84,7 +84,7 @@ class AbuseFraudR14Test extends TestCase
                 'city' => 'Dhaka',
                 'urgency' => 'normal',
                 'deadline_at' => Carbon::now()->addDays(3),
-                'status' => ReehayBloodRequest::STATUS_OPEN,
+                'status' => MashudBloodRequest::STATUS_OPEN,
                 'created_at' => Carbon::today()->addHours($i),
             ]);
         }
