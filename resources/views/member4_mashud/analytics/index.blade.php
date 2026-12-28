@@ -86,7 +86,7 @@
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-sm">
             <h2 class="text-base font-bold text-white mb-4">Emergency Requests (Last 14 Days)</h2>
             <div class="flex items-end gap-2 h-48">
-                @php $maxCount = max(array_column($emergencyTrend, 'count'), 1); @endphp
+                @php $maxCount = max(1, ...array_column($emergencyTrend, 'count')); @endphp
                 @foreach ($emergencyTrend as $day)
                     @php $height = $maxCount > 0 ? round(($day['count'] / $maxCount) * 100) : 0; @endphp
                     <div class="flex-1 flex flex-col items-center justify-end gap-1 text-[10px]">

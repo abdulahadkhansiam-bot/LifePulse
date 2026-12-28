@@ -36,6 +36,9 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [LoginController::class, 'store'])->name('login.store');
 });
 
+// Public Routes
+Route::get('/camps', [CampController::class, 'index'])->name('camp.index');
+
 // Authenticated Routes
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
@@ -97,10 +100,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/analytics', [AnalyticsController::class, 'index'])->name('analytics.index');
 
     // Feature R20: Community Event Sourcing (Sprint 3)
-    Route::get('/camps', [CampController::class, 'index'])->name('camp.index');
     Route::get('/camps/create', [CampController::class, 'create'])->name('camp.create');
     Route::post('/camps', [CampController::class, 'store'])->name('camp.store');
-    Route::get('/camps/{eventId}', [CampController::class, 'show'])->name('camp.show');
     Route::post('/camps/{eventId}/volunteer', [CampController::class, 'volunteer'])->name('camp.volunteer');
     Route::post('/camps/{eventId}/sync-units', [CampController::class, 'syncUnits'])->name('camp.sync-units');
 });
+
+// Public Routes
+Route::get('/camps/{eventId}', [CampController::class, 'show'])->name('camp.show');

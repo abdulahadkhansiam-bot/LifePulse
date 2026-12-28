@@ -88,12 +88,12 @@ class AbuseController extends Controller
         $flag = AbuseFlag::findOrFail($flagId);
 
         if ($flag->status !== AbuseFlag::STATUS_OPEN) {
-            return back()->with('info', 'This flag has already been reviewed.');
+            return redirect('/abuse')->with('info', 'This flag has already been reviewed.');
         }
 
         $flag->review($request->user(), $validated['status'], $validated['admin_notes']);
 
-        return back()->with('success', "Flag #{$flag->id} marked as {$validated['status']}.");
+        return redirect('/abuse')->with('success', "Flag #{$flag->id} marked as {$validated['status']}.");
     }
 
     /**
@@ -131,7 +131,7 @@ class AbuseController extends Controller
                 'user_id' => $user->id,
                 'flag_type' => AbuseFlag::TYPE_DUPLICATE_REQUEST,
                 'severity' => AbuseFlag::SEVERITY_WARNING,
-                'reason' => "{$group->count()} similar patient requests (blood group, component, hospital) posted within {$windowStart->diffInDays(Carbon::now())->abs()} days.",
+                'reason' => "{$group->count()} similar patient requests (blood group, component, hospital) posted within " . AbuseFlag::DUPLICATE_WINDOW_DAYS . " days.",
                 'evidence' => [
                     'window_days' => AbuseFlag::DUPLICATE_WINDOW_DAYS,
                     'request_ids' => $group->pluck('id')->all(),

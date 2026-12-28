@@ -90,6 +90,12 @@ return new class extends Migration
     private function hasFk(string $table, string $key): bool
     {
         $conn = Schema::getConnection();
+        // SQLite has no information_schema; under RefreshDatabase the tables are
+        // migrated fresh each test, so no foreign key pre-exists. Returning false
+        // lets the FK-adding logic run normally.
+        if ($conn->getDriverName() === 'sqlite') {
+            return false;
+        }
         $db = $conn->getDatabaseName();
         $rows = $conn->select(
             "SELECT CONSTRAINT_NAME FROM information_schema.KEY_COLUMN_USAGE

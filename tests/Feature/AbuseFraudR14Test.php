@@ -20,7 +20,7 @@ class AbuseFraudR14Test extends TestCase
         $response = $this->actingAs($admin)->get('/abuse');
 
         $response->assertStatus(200);
-        $response->assertSee('Spam & Fraud Moderation', false);
+        $response->assertSee('Spam & Fraud Moderation', true);
     }
 
     public function test_non_admin_cannot_access_abuse_moderation(): void

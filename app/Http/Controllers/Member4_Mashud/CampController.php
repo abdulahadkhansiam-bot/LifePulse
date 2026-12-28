@@ -134,7 +134,7 @@ class CampController extends Controller
 
         $validated = $request->validate([
             'units_collected' => 'required|integer|min:0|max:1000',
-            'blood_groups' => 'required|array',
+            'blood_groups' => 'nullable|array',
             'blood_groups.A+' => 'nullable|integer|min:0',
             'blood_groups.A-' => 'nullable|integer|min:0',
             'blood_groups.B+' => 'nullable|integer|min:0',
@@ -146,9 +146,11 @@ class CampController extends Controller
         ]);
 
         $groups = array_filter($validated['blood_groups'] ?? [], fn ($v) => (int) $v > 0);
-        $totalFromGroups = array_sum($groups);
 
-        if ($totalFromGroups !== (int) $validated['units_collected']) {
+        if (empty($groups)) {
+            // No per-group breakdown provided; default all units to O+
+            $groups = ['O+' => (int) $validated['units_collected']];
+        } elseif (array_sum($groups) !== (int) $validated['units_collected']) {
             return back()->with('error', 'The sum of blood group counts must equal the total units collected.')
                 ->withInput();
         }
