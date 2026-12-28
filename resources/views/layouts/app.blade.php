@@ -68,7 +68,21 @@
                         Sign Up
                     </a>
                 @else
+                    @php
+                        $unreadNotificationCount = \App\Models\Member1_Rifaat\UserNotification::unreadCountFor(auth()->id());
+                    @endphp
                     <div class="flex items-center gap-3">
+                        <a href="{{ route('notifications.index') }}" class="relative w-8 h-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300 hover:text-white hover:border-red-500 transition" title="Notification Center">
+                            <svg class="w-4 h-4 fill-none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                            </svg>
+                            @if ($unreadNotificationCount > 0)
+                                <span data-unread-badge class="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center shadow-sm">
+                                    {{ $unreadNotificationCount > 99 ? '99+' : $unreadNotificationCount }}
+                                </span>
+                            @endif
+                        </a>
+
                         <div class="hidden sm:flex flex-col text-right">
                             <span class="text-xs font-semibold text-white leading-tight">{{ auth()->user()->name }}</span>
                             <span class="text-[10px] uppercase font-bold tracking-wider text-red-400">{{ auth()->user()->role }}</span>

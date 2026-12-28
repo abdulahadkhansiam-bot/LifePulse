@@ -7,6 +7,9 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Member1_Rifaat\AlertController;
 use App\Http\Controllers\Member1_Rifaat\EligibilityController;
+use App\Http\Controllers\Member1_Rifaat\NotificationController;
+use App\Http\Controllers\Member1_Rifaat\OutreachController;
+use App\Http\Controllers\Member1_Rifaat\SearchController;
 use App\Http\Controllers\Member4_Mashud\AbuseController;
 use App\Http\Controllers\Member4_Mashud\AllocationController;
 use App\Http\Controllers\Member4_Mashud\AnalyticsController;
@@ -26,6 +29,11 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 })->name('home');
+
+// Feature R5: One-Click Accept/Decline Outreach Action Token
+Route::get('/outreach/respond/{token}/{decision}', [OutreachController::class, 'respondViaToken'])
+    ->whereIn('decision', ['accept', 'decline'])
+    ->name('outreach.respond');
 
 // Guest Authentication Routes
 Route::middleware('guest')->group(function () {
@@ -57,6 +65,25 @@ Route::middleware('auth')->group(function () {
     Route::post('/inventory/alerts/scan', [AlertController::class, 'scan'])->name('inventory.alerts.scan');
     Route::post('/inventory/alerts/{id}/resolve', [AlertController::class, 'resolve'])->name('inventory.alerts.resolve');
     Route::post('/inventory/alerts/seed', [AlertController::class, 'seedSampleUnits'])->name('inventory.alerts.seed');
+
+    // Feature R5: Batch Outreach Management (Member 2: Rifaat Nuha)
+    Route::get('/outreach/status', [OutreachController::class, 'index'])->name('outreach.status');
+    Route::post('/outreach/dispatch', [OutreachController::class, 'dispatchBatch'])->name('outreach.dispatch');
+    Route::post('/outreach/{batchId}/escalate', [OutreachController::class, 'escalateBatch'])->name('outreach.escalate');
+    Route::post('/outreach/process-timeouts', [OutreachController::class, 'processTimeouts'])->name('outreach.process-timeouts');
+
+    // Feature R15: Coordinate Proximity Search (Member 2: Rifaat Nuha)
+    Route::get('/search/nearby', [SearchController::class, 'nearby'])->name('search.nearby');
+    Route::post('/search/nearby/location', [SearchController::class, 'updateMyLocation'])->name('search.nearby.location');
+    Route::post('/search/nearby/seed', [SearchController::class, 'seedLocations'])->name('search.nearby.seed');
+
+    // Feature R17: User Notification Center (Member 2: Rifaat Nuha)
+    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+    Route::post('/notifications/{id}/read', [NotificationController::class, 'markAsRead'])->name('notifications.read');
+    Route::post('/notifications/read-all', [NotificationController::class, 'markAllAsRead'])->name('notifications.read-all');
+    Route::post('/notifications/preferences', [NotificationController::class, 'updatePreferences'])->name('notifications.preferences');
+    Route::post('/notifications/test', [NotificationController::class, 'sendTest'])->name('notifications.test');
+    Route::delete('/notifications/{id}', [NotificationController::class, 'destroy'])->name('notifications.destroy');
 
     // Feature R4: Blood Request Tracking (Member1_Siam)
     Route::get('/blood/requests', [BloodRequestController::class, 'index'])->name('blood.requests');

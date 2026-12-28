@@ -11,6 +11,14 @@
 <a href="{{ route('inventory.alerts') }}" class="flex items-center px-3 py-2 md:py-1.5 rounded-lg text-sm {{ request()->routeIs('inventory.alerts*') ? 'bg-red-600/10 text-red-400 font-semibold border border-red-500/20' : 'text-slate-300 hover:text-white hover:bg-slate-800' }} transition">
     Stock &amp; Expiry Alerts
 </a>
+<a href="{{ route('search.nearby') }}" class="flex items-center px-3 py-2 md:py-1.5 rounded-lg text-sm {{ request()->routeIs('search.nearby*') ? 'bg-red-600/10 text-red-400 font-semibold border border-red-500/20' : 'text-slate-300 hover:text-white hover:bg-slate-800' }} transition">
+    Nearby Search
+</a>
+@if (auth()->user() && in_array(auth()->user()->role, ['hospital', 'admin']))
+    <a href="{{ route('outreach.status') }}" class="flex items-center px-3 py-2 md:py-1.5 rounded-lg text-sm {{ request()->routeIs('outreach.*') ? 'bg-red-600/10 text-red-400 font-semibold border border-red-500/20' : 'text-slate-300 hover:text-white hover:bg-slate-800' }} transition">
+        Outreach
+    </a>
+@endif
 <a href="{{ route('blood.requests') }}" class="flex items-center px-3 py-2 md:py-1.5 rounded-lg text-sm {{ request()->routeIs('blood.requests*') ? 'bg-red-600/10 text-red-400 font-semibold border border-red-500/20' : 'text-slate-300 hover:text-white hover:bg-slate-800' }} transition">
     Blood Requests
 </a>

@@ -27,3 +27,13 @@ Schedule::command('blood:process-requests')
     ->everyTenMinutes()
     ->withoutOverlapping()
     ->runInBackground();
+
+/*
+|--------------------------------------------------------------------------
+| Scheduled Console Tasks (Feature R5: Batch Outreach Auto-Escalation)
+|--------------------------------------------------------------------------
+*/
+Schedule::command('outreach:escalate')
+    ->everyFiveMinutes()
+    ->withoutOverlapping()
+    ->runInBackground();

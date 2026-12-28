@@ -93,4 +93,29 @@ class User extends Authenticatable
     {
         return $this->hasOne(\App\Models\Member1_Rifaat\DonorProfile::class);
     }
+
+    public function hospitalProfile(): \Illuminate\Database\Eloquent\Relations\HasOne
+    {
+        return $this->hasOne(\App\Models\Member1_Rifaat\HospitalProfile::class);
+    }
+
+    public function userNotifications(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(\App\Models\Member1_Rifaat\UserNotification::class);
+    }
+
+    public function notificationPreference(): \Illuminate\Database\Eloquent\Relations\HasOne
+    {
+        return $this->hasOne(\App\Models\Member1_Rifaat\NotificationPreference::class);
+    }
+
+    public function notificationDeliveryLogs(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(\App\Models\Member1_Rifaat\NotificationDeliveryLog::class);
+    }
+
+    public function outreachResponses(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(\App\Models\Member1_Rifaat\OutreachResponse::class, 'donor_id');
+    }
 }

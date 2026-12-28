@@ -26,6 +26,9 @@ class DonorProfile extends Model
         'age',
         'weight_kg',
         'blood_group',
+        'latitude',
+        'longitude',
+        'city',
         'last_donation_date',
         'last_donation_type',
         'has_recent_tattoo',
@@ -57,6 +60,8 @@ class DonorProfile extends Model
             'ineligibility_reasons' => 'array',
             'weight_kg' => 'float',
             'hemoglobin_g_dl' => 'float',
+            'latitude' => 'float',
+            'longitude' => 'float',
         ];
     }
 
