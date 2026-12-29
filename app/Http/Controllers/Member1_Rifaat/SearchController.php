@@ -72,7 +72,7 @@ class SearchController extends Controller
                     'donor_profiles.eligibility_status',
                 ])
                 ->selectRaw("{$donorHaversine} AS distance_km", [$latitude, $longitude, $latitude])
-                ->whereRaw("{$donorHaversine} <= ?", [$latitude, $longitude, $latitude, $radiusKm]);
+                ->whereRaw("{$donorHaversine} <= (? + 0)", [$latitude, $longitude, $latitude, $radiusKm]);
 
             if ($bloodGroup !== 'all') {
                 $donorQuery->where('donor_profiles.blood_group', $bloodGroup);
@@ -98,7 +98,7 @@ class SearchController extends Controller
                     'hospital_profiles.*',
                 ])
                 ->selectRaw("{$hospitalHaversine} AS distance_km", [$latitude, $longitude, $latitude])
-                ->whereRaw("{$hospitalHaversine} <= ?", [$latitude, $longitude, $latitude, $radiusKm]);
+                ->whereRaw("{$hospitalHaversine} <= (? + 0)", [$latitude, $longitude, $latitude, $radiusKm]);
 
             if ($bloodGroup !== 'all') {
                 $hospitalQuery->whereJsonContains('hospital_profiles.available_blood_groups', $bloodGroup);
@@ -224,6 +224,42 @@ class SearchController extends Controller
                     'lng' => 90.3795000,
                     'eligible' => false,
                 ],
+                [
+                    'name' => 'Sadia Afrin',
+                    'email' => 'sadia.proximity@lifepulse.test',
+                    'blood_group' => 'O+',
+                    'city' => 'Dhaka (Mohammadpur)',
+                    'lat' => 23.7654000,
+                    'lng' => 90.3592000,
+                    'eligible' => true,
+                ],
+                [
+                    'name' => 'Tanvir Ahmed',
+                    'email' => 'tanvir.proximity@lifepulse.test',
+                    'blood_group' => 'AB+',
+                    'city' => 'Dhaka (Khilgaon)',
+                    'lat' => 23.7510000,
+                    'lng' => 90.4240000,
+                    'eligible' => true,
+                ],
+                [
+                    'name' => 'Nusrat Jahan',
+                    'email' => 'nusrat.proximity@lifepulse.test',
+                    'blood_group' => 'A-',
+                    'city' => 'Dhaka (Badda)',
+                    'lat' => 23.7810000,
+                    'lng' => 90.4255000,
+                    'eligible' => true,
+                ],
+                [
+                    'name' => 'Mehedi Hasan',
+                    'email' => 'mehedi.proximity@lifepulse.test',
+                    'blood_group' => 'B-',
+                    'city' => 'Dhaka (Mirpur)',
+                    'lat' => 23.8041000,
+                    'lng' => 90.3680000,
+                    'eligible' => true,
+                ],
             ];
 
             foreach ($sampleDonors as $item) {
@@ -289,6 +325,72 @@ class SearchController extends Controller
                     'longitude' => 90.4312000,
                     'available_blood_groups' => ['A+', 'A-', 'B+', 'AB+', 'AB-', 'O+'],
                 ],
+                [
+                    'hospital_name' => 'Labaid Specialized Hospital Blood Bank',
+                    'license_number' => 'DGHS-BB-4105',
+                    'phone' => '+880-2-58610793',
+                    'email' => 'bloodbank@labaidgroup.com',
+                    'city' => 'Dhaka (Dhanmondi)',
+                    'address' => 'House 06, Road 04, Dhanmondi, Dhaka 1205',
+                    'latitude' => 23.7419000,
+                    'longitude' => 90.3831000,
+                    'available_blood_groups' => ['A+', 'B+', 'AB+', 'O+', 'O-'],
+                ],
+                [
+                    'hospital_name' => 'Ibn Sina Hospital Blood Bank',
+                    'license_number' => 'DGHS-BB-4218',
+                    'phone' => '+880-2-9126625',
+                    'email' => 'bloodbank@ibnsinatrust.com',
+                    'city' => 'Dhaka (Dhanmondi)',
+                    'address' => 'House 48, Road 9/A, Dhanmondi, Dhaka 1209',
+                    'latitude' => 23.7426000,
+                    'longitude' => 90.3728000,
+                    'available_blood_groups' => ['A+', 'A-', 'B+', 'B-', 'O+', 'O-'],
+                ],
+                [
+                    'hospital_name' => 'United Hospital Blood Bank',
+                    'license_number' => 'DGHS-BB-5120',
+                    'phone' => '+880-2-8836000',
+                    'email' => 'bloodbank@uhlbd.com',
+                    'city' => 'Dhaka (Gulshan)',
+                    'address' => 'Plot 15, Road 71, Gulshan 2, Dhaka 1212',
+                    'latitude' => 23.8047000,
+                    'longitude' => 90.4158000,
+                    'available_blood_groups' => ['A+', 'B+', 'AB+', 'AB-', 'O+', 'O-'],
+                ],
+                [
+                    'hospital_name' => 'BSMMU Blood Transfusion Department',
+                    'license_number' => 'DGHS-BB-1002',
+                    'phone' => '+880-2-55165760',
+                    'email' => 'transfusion@bsmmu.edu.bd',
+                    'city' => 'Dhaka (Shahbagh)',
+                    'address' => 'Kazi Nazrul Islam Ave, Shahbagh, Dhaka 1000',
+                    'latitude' => 23.7388000,
+                    'longitude' => 90.3948000,
+                    'available_blood_groups' => ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'],
+                ],
+                [
+                    'hospital_name' => 'Kurmitola General Hospital Blood Bank',
+                    'license_number' => 'DGHS-BB-6034',
+                    'phone' => '+880-2-55062388',
+                    'email' => 'bloodbank@kgh.gov.bd',
+                    'city' => 'Dhaka (Cantonment / Khilkhet)',
+                    'address' => 'Tongi Diversion Rd, Dhaka Cantonment, Dhaka 1206',
+                    'latitude' => 23.8205000,
+                    'longitude' => 90.4126000,
+                    'available_blood_groups' => ['A+', 'B+', 'O+', 'O-'],
+                ],
+                [
+                    'hospital_name' => 'Mugda Medical College Blood Bank',
+                    'license_number' => 'DGHS-BB-7081',
+                    'phone' => '+880-2-7276032',
+                    'email' => 'bloodbank@mumc.gov.bd',
+                    'city' => 'Dhaka (Mugda / Khilgaon)',
+                    'address' => 'Hazi Kadam Ali Rd, Mugda, Dhaka 1214',
+                    'latitude' => 23.7327000,
+                    'longitude' => 90.4310000,
+                    'available_blood_groups' => ['A+', 'B+', 'AB+', 'O+'],
+                ],
             ];
 
             foreach ($sampleHospitals as $hospital) {
@@ -308,6 +410,28 @@ class SearchController extends Controller
      */
     private function buildHaversineSql(string $latColumn, string $lngColumn): string
     {
+        $this->ensureSqliteMathFunctions();
+
         return "(6371 * ACOS(LEAST(1.0, GREATEST(-1.0, COS(RADIANS(?)) * COS(RADIANS({$latColumn})) * COS(RADIANS({$lngColumn}) - RADIANS(?)) + SIN(RADIANS(?)) * SIN(RADIANS({$latColumn}))))))";
+    }
+
+    /**
+     * Register standard SQL math/clamp functions when running under SQLite (e.g. in-memory PHPUnit).
+     */
+    private function ensureSqliteMathFunctions(): void
+    {
+        if (DB::getDriverName() !== 'sqlite') {
+            return;
+        }
+
+        $pdo = DB::connection()->getPdo();
+        if (method_exists($pdo, 'sqliteCreateFunction')) {
+            $pdo->sqliteCreateFunction('RADIANS', fn ($x) => deg2rad((float) $x), 1);
+            $pdo->sqliteCreateFunction('COS', fn ($x) => cos((float) $x), 1);
+            $pdo->sqliteCreateFunction('SIN', fn ($x) => sin((float) $x), 1);
+            $pdo->sqliteCreateFunction('ACOS', fn ($x) => acos((float) $x), 1);
+            $pdo->sqliteCreateFunction('LEAST', fn ($a, $b) => min((float) $a, (float) $b), 2);
+            $pdo->sqliteCreateFunction('GREATEST', fn ($a, $b) => max((float) $a, (float) $b), 2);
+        }
     }
 }

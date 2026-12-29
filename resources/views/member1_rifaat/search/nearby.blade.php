@@ -6,7 +6,7 @@
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
             <h1 class="text-2xl font-bold text-white tracking-tight">Coordinate Proximity Search</h1>
-            <p class="text-xs text-slate-400 mt-1">Native spherical SQL Haversine distance matching across nearby blood donors and verified hospital blood banks</p>
+            <p class="text-xs text-slate-400 mt-1">Find nearby voluntary blood donors and verified hospital blood banks within your selected radius</p>
         </div>
 
         <div class="flex items-center gap-2">
@@ -27,8 +27,8 @@
         <div class="space-y-6">
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-sm space-y-4">
                 <div class="pb-3 border-b border-slate-800">
-                    <h2 class="text-sm font-bold text-white">Haversine Radius Query</h2>
-                    <p class="text-[11px] text-slate-400">Earth radius R = 6,371 km great-circle calculation</p>
+                    <h2 class="text-sm font-bold text-white">Search by Location &amp; Radius</h2>
+                    <p class="text-[11px] text-slate-400">Pick a Dhaka preset or enter coordinates to find nearby matches</p>
                 </div>
 
                 <!-- Quick Location Presets -->
@@ -37,7 +37,14 @@
                     <div class="flex flex-wrap gap-1.5">
                         <button type="button" onclick="setSearchCoords(23.7258, 90.3976)" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[10px] text-slate-200 font-semibold">Dhaka Medical</button>
                         <button type="button" onclick="setSearchCoords(23.7461, 90.3742)" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[10px] text-slate-200 font-semibold">Dhanmondi</button>
+                        <button type="button" onclick="setSearchCoords(23.7662, 90.3587)" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[10px] text-slate-200 font-semibold">Mohammadpur</button>
+                        <button type="button" onclick="setSearchCoords(23.7516, 90.4256)" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[10px] text-slate-200 font-semibold">Khilgaon</button>
+                        <button type="button" onclick="setSearchCoords(23.7806, 90.4266)" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[10px] text-slate-200 font-semibold">Badda</button>
                         <button type="button" onclick="setSearchCoords(23.7925, 90.4078)" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[10px] text-slate-200 font-semibold">Gulshan</button>
+                        <button type="button" onclick="setSearchCoords(23.7937, 90.4066)" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[10px] text-slate-200 font-semibold">Banani</button>
+                        <button type="button" onclick="setSearchCoords(23.8223, 90.3654)" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[10px] text-slate-200 font-semibold">Mirpur</button>
+                        <button type="button" onclick="setSearchCoords(23.7330, 90.4172)" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[10px] text-slate-200 font-semibold">Motijheel</button>
+                        <button type="button" onclick="setSearchCoords(23.8151, 90.4255)" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[10px] text-slate-200 font-semibold">Bashundhara</button>
                         <button type="button" onclick="setSearchCoords(23.8759, 90.3795)" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[10px] text-slate-200 font-semibold">Uttara</button>
                     </div>
                 </div>
@@ -137,7 +144,7 @@
                     <div class="flex items-center justify-between pb-3 border-b border-slate-800">
                         <div>
                             <h2 class="text-sm font-bold text-white">Nearby Voluntary Donors</h2>
-                            <p class="text-[11px] text-slate-400">Sorted by closest spherical Haversine distance from ({{ number_format($latitude, 4) }}, {{ number_format($longitude, 4) }})</p>
+                            <p class="text-[11px] text-slate-400">Sorted by closest distance from ({{ number_format($latitude, 4) }}, {{ number_format($longitude, 4) }})</p>
                         </div>
                         <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-red-500/10 text-red-400">
                             {{ $nearbyDonors->count() }} Match(es)

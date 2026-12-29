@@ -38,7 +38,7 @@ class AlertController extends Controller
 
         // Active alerts
         $activeAlerts = StockAlert::active()
-            ->orderByRaw("FIELD(severity, 'critical', 'warning', 'info')")
+            ->orderByRaw("CASE severity WHEN 'critical' THEN 1 WHEN 'warning' THEN 2 WHEN 'info' THEN 3 ELSE 4 END")
             ->latest()
             ->get();
 
