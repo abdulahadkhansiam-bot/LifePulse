@@ -144,6 +144,6 @@ class AlertController extends Controller
         Artisan::call('blood:check-alerts');
 
         return redirect()->route('inventory.alerts')
-            ->with('success', 'Sample units generated and automated alert evaluation triggered!');
+            ->with('success', 'Inventory units loaded into database and automated alert evaluation completed!');
     }
 }
