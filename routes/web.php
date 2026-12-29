@@ -135,3 +135,6 @@ Route::middleware('auth')->group(function () {
 
 // Public Routes
 Route::get('/camps/{eventId}', [CampController::class, 'show'])->name('camp.show');
+
+// Member 3 (Reehay Sabah Samama — 23201674): R2 Milestones, R13 Reliability, R19 KYC Verification
+require __DIR__ . '/../routes-snippets/web.member3_reehay.php';

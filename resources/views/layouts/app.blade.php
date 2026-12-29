@@ -27,9 +27,9 @@
 
     <!-- Navigation Header -->
     <header class="bg-slate-900/90 border-b border-slate-800 backdrop-blur sticky top-0 z-40">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <div class="flex items-center gap-4">
-                <a href="{{ route('home') }}" class="flex items-center gap-2.5 group">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3 shrink-0">
+                <a href="{{ route('home') }}" class="flex items-center gap-2.5 group shrink-0">
                     <div class="w-9 h-9 rounded-xl bg-red-600 flex items-center justify-center text-white shadow-md shadow-red-600/30 group-hover:scale-105 transition">
                         <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
                             <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
@@ -39,10 +39,6 @@
                 </a>
 
                 @auth
-                    <nav class="hidden md:flex items-center gap-1 ml-6 text-sm">
-                        @include('layouts._nav')
-                    </nav>
-
                     <!-- Mobile Menu Toggle -->
                     <button id="mobile-menu-toggle" type="button"
                             class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition"
@@ -59,7 +55,7 @@
                 @endauth
             </div>
 
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-3 shrink-0">
                 @guest
                     <a href="{{ route('login') }}" class="text-sm font-semibold text-slate-300 hover:text-white px-3.5 py-1.5 rounded-lg hover:bg-slate-800 transition">
                         Sign In
@@ -102,6 +98,15 @@
                 @endguest
             </div>
         </div>
+
+        @auth
+            <!-- Desktop Secondary Navigation Bar (wraps cleanly inside viewport) -->
+            <div class="hidden md:block border-t border-slate-800/80 bg-slate-950/60">
+                <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center gap-1.5 text-sm">
+                    @include('layouts._nav')
+                </nav>
+            </div>
+        @endauth
     </header>
 
     <!-- Mobile Menu Panel -->
