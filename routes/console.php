@@ -37,3 +37,6 @@ Schedule::command('outreach:escalate')
     ->everyFiveMinutes()
     ->withoutOverlapping()
     ->runInBackground();
+
+// Member 3 (Reehay Sabah Samama — 23201674): R13 Reliability recalculation schedule
+require __DIR__ . '/../routes-snippets/console.member3_reehay.php';
