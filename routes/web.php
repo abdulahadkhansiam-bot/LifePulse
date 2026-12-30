@@ -85,7 +85,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/notifications/test', [NotificationController::class, 'sendTest'])->name('notifications.test');
     Route::delete('/notifications/{id}', [NotificationController::class, 'destroy'])->name('notifications.destroy');
 
-    // Feature R4: Blood Request Tracking (Member1_Siam)
+    // Feature R4: Blood Request Tracking (Member4_Mashud)
     Route::get('/blood/requests', [BloodRequestController::class, 'index'])->name('blood.requests');
     Route::post('/blood/requests', [BloodRequestController::class, 'store'])->name('blood.requests.store');
     Route::post('/blood/requests/{id}/fulfill', [BloodRequestController::class, 'fulfill'])->name('blood.requests.fulfill');
